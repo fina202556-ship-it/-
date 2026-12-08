@@ -1,0 +1,1360 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#15100c">
+<meta name="description" content="スター インドカレー ネパールレストラン東中通店。新潟で本格インド・ネパール料理をお楽しみください。">
+<title>STAR INDIAN CURRY | Indian & Nepali Restaurant Niigata</title>
+
+<style>
+:root{
+  --bg:#100d0a;
+  --surface:#1c1712;
+  --surface2:#261e16;
+  --gold:#e8b957;
+  --gold2:#ffda87;
+  --orange:#e87532;
+  --text:#fff8ed;
+  --muted:#b9aa96;
+  --border:rgba(232,185,87,.22);
+  --radius:16px;
+  --shadow:0 15px 45px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Arial,"Noto Sans JP",sans-serif;
+ line-height:1.6;overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{width:min(1200px,90%);margin:auto}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.small-label{
+ color:var(--gold);letter-spacing:4px;
+ text-transform:uppercase;font-size:11px;font-weight:bold
+}
+.section{padding:100px 0}
+.section-heading{text-align:center;margin-bottom:48px}
+.section-heading h2{
+ font-size:clamp(30px,5vw,48px);
+ line-height:1.2;margin:13px 0
+}
+.section-heading p{color:var(--muted)}
+.btn{
+ display:inline-flex;justify-content:center;align-items:center;
+ gap:9px;padding:14px 23px;border-radius:5px;
+ border:1px solid var(--gold);background:var(--gold);
+ color:#211608;font-weight:bold;transition:.25s
+}
+.btn:hover{background:transparent;color:var(--gold);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:white;border-color:#ffffff70}
+.btn-outline:hover{background:var(--gold);color:#211608}
+.btn-small{padding:10px 15px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* HEADER */
+header{
+ position:sticky;top:0;z-index:1000;
+ background:rgba(16,13,10,.95);
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(15px)
+}
+.nav{
+ min-height:78px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}
+.brand-mark{
+ width:45px;height:45px;border-radius:50%;
+ display:grid;place-items:center;
+ border:2px solid var(--gold);color:var(--gold);
+ font-size:22px
+}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:1px}
+.brand-sub{font-size:9px;color:var(--gold);letter-spacing:2px}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a{font-size:13px;color:#e9dfd1;transition:.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.language-btn,.cart-btn,.menu-toggle{
+ background:transparent;color:white;border:1px solid var(--border);
+ padding:9px 12px;border-radius:5px
+}
+.cart-btn{color:var(--gold)}
+.menu-toggle{display:none;font-size:22px}
+
+/* HERO */
+.hero{
+ min-height:690px;display:flex;align-items:center;
+ position:relative;
+ background:
+ linear-gradient(90deg,rgba(10,8,6,.96) 0%,rgba(10,8,6,.78) 46%,rgba(10,8,6,.15) 100%),
+ url("https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero-content{padding:100px 0;max-width:760px}
+.hero h1{
+ font-size:clamp(44px,7vw,83px);
+ line-height:1.08;letter-spacing:-2px;margin:22px 0
+}
+.hero h1 span{color:var(--gold)}
+.hero-description{font-size:17px;color:#e3d8c9;max-width:590px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:32px;color:#d5c5ae;font-size:13px}
+.hero-note span{color:var(--gold)}
+
+/* FEATURES */
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+}
+.feature{
+ background:var(--surface);border:1px solid var(--border);
+ padding:30px;text-align:center;border-radius:var(--radius)
+}
+.feature-icon{font-size:35px;margin-bottom:13px}
+.feature h3{color:var(--gold);margin-bottom:8px}
+.feature p{font-size:13px;color:var(--muted)}
+
+/* MENU */
+.menu-section{background:#17120e}
+.menu-toolbar{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px
+}
+.filters{display:flex;flex-wrap:wrap;gap:9px}
+.filter{
+ padding:10px 16px;background:transparent;
+ border:1px solid var(--border);color:white;border-radius:30px
+}
+.filter.active,.filter:hover{
+ background:var(--gold);color:#17100a;border-color:var(--gold)
+}
+.search{
+ background:#0e0b08;border:1px solid var(--border);
+ color:white;padding:12px 15px;border-radius:7px;
+ width:min(250px,100%);outline:none
+}
+.food-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:23px
+}
+.food-card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:var(--radius);overflow:hidden;
+ transition:.25s;display:flex;flex-direction:column
+}
+.food-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.food-image{height:225px;position:relative;overflow:hidden;background:#30261b}
+.food-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.food-card:hover .food-image img{transform:scale(1.05)}
+.food-category{
+ position:absolute;top:13px;left:13px;
+ background:#17100bdc;color:var(--gold);
+ padding:6px 11px;border-radius:30px;font-size:10px
+}
+.food-info{padding:20px;display:flex;flex-direction:column;flex:1}
+.food-title-row{display:flex;justify-content:space-between;gap:8px}
+.food-info h3{font-size:19px}
+.food-jp{color:var(--gold);font-size:13px;margin-top:3px}
+.food-description{font-size:12px;color:var(--muted);margin:12px 0;flex:1}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.food-price{font-size:21px;font-weight:bold;color:var(--gold)}
+.add-btn{
+ background:var(--orange);border:0;color:white;
+ border-radius:5px;padding:11px 15px;font-weight:bold
+}
+.add-btn:hover{background:var(--gold);color:#15100a}
+.empty-state{
+ text-align:center;padding:50px;color:var(--muted);
+ grid-column:1/-1
+}
+.menu-disclaimer{
+ color:var(--muted);font-size:12px;text-align:center;margin-top:28px
+}
+
+/* ABOUT */
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:55px
+}
+.about-image{height:480px;position:relative}
+.about-image img{
+ width:100%;height:100%;object-fit:cover;border-radius:var(--radius)
+}
+.about-text h2{font-size:clamp(32px,4vw,48px);margin:15px 0}
+.about-text p{color:#c9bca9;margin:15px 0;line-height:1.9}
+.about-highlight{
+ border-left:3px solid var(--gold);
+ padding:15px 18px;margin-top:25px;
+ background:var(--surface);color:var(--gold)
+}
+
+/* GALLERY */
+.gallery-section{background:#17120e}
+.gallery-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:13px
+}
+.gallery-grid img{
+ width:100%;height:240px;object-fit:cover;
+ border-radius:9px;transition:.3s
+}
+.gallery-grid img:hover{transform:scale(1.025)}
+
+/* RESERVATION */
+.reservation-section{
+ background:linear-gradient(120deg,#17120e,#261a10)
+}
+.form-card{
+ max-width:760px;margin:auto;background:var(--surface);
+ border:1px solid var(--border);border-radius:var(--radius);
+ padding:35px;box-shadow:var(--shadow)
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:13px;color:var(--gold)}
+.form-group input,.form-group select,.form-group textarea{
+ width:100%;background:#100d0a;color:white;
+ border:1px solid #58432b;border-radius:6px;
+ padding:13px;outline:none
+}
+.form-group input:focus,.form-group select:focus,
+.form-group textarea:focus{border-color:var(--gold)}
+.form-group option{background:#17120e}
+.form-note{font-size:12px;color:var(--muted);margin:18px 0}
+.form-card .btn{width:100%}
+
+/* CONTACT */
+.contact-grid{
+ display:grid;grid-template-columns:.9fr 1.1fr;gap:25px
+}
+.contact-card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:var(--radius);padding:30px
+}
+.contact-item{display:flex;gap:15px;margin:22px 0}
+.contact-icon{font-size:22px}
+.contact-item strong{display:block;color:var(--gold);font-size:13px}
+.contact-item p,.contact-item a{color:#d1c4b1;font-size:14px}
+.map-frame{width:100%;height:100%;min-height:400px;border:0;border-radius:var(--radius)}
+.contact-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+
+/* FOOTER */
+footer{
+ background:#090705;padding:45px 0 25px;
+ border-top:1px solid var(--border)
+}
+.footer-main{
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;gap:30px;margin-bottom:30px
+}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.footer-bottom{
+ border-top:1px solid #ffffff18;padding-top:22px;
+ text-align:center;color:#8d8173;font-size:12px
+}
+
+/* CART DRAWER */
+.cart-overlay{
+ display:none;position:fixed;inset:0;
+ background:#000b;z-index:2000
+}
+.cart-overlay.open{display:block}
+.cart-drawer{
+ position:absolute;right:0;top:0;height:100%;
+ width:min(460px,100%);background:var(--surface);
+ padding:25px;overflow:auto;box-shadow:var(--shadow)
+}
+.drawer-header{
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid var(--border);
+ padding-bottom:17px
+}
+.drawer-header h2{color:var(--gold)}
+.close-btn{background:none;border:0;color:white;font-size:27px}
+.cart-list{padding:15px 0}
+.cart-item{
+ display:grid;grid-template-columns:1fr auto;
+ gap:12px;padding:16px 0;border-bottom:1px solid #ffffff17
+}
+.cart-item h4{font-size:15px}
+.cart-item p{color:var(--gold);font-size:14px}
+.qty-control{display:flex;align-items:center;gap:12px;margin-top:9px}
+.qty-control button{
+ background:#33271b;border:1px solid var(--border);
+ color:white;width:28px;height:28px;border-radius:4px
+}
+.remove-btn{background:none;border:0;color:#e98969;font-size:12px}
+.cart-summary{border-top:1px solid var(--border);padding-top:20px}
+.summary-row{display:flex;justify-content:space-between;margin:10px 0}
+.summary-total{font-size:23px;color:var(--gold);font-weight:bold}
+.cart-actions{display:grid;gap:10px;margin-top:20px}
+.cart-actions button{width:100%}
+.empty-cart{text-align:center;padding:50px 0;color:var(--muted)}
+
+/* REQUEST MODAL */
+.modal-backdrop{
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:3000;align-items:center;justify-content:center;padding:15px
+}
+.modal-backdrop.open{display:flex}
+.modal{
+ width:min(560px,100%);max-height:90vh;overflow:auto;
+ background:var(--surface);border:1px solid var(--gold);
+ padding:28px;border-radius:12px
+}
+.modal h2{color:var(--gold);margin-bottom:12px}
+.modal p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.toast{
+ position:fixed;bottom:95px;left:50%;transform:translateX(-50%);
+ background:var(--gold);color:#17100a;padding:12px 20px;
+ border-radius:30px;font-size:13px;font-weight:bold;
+ z-index:5000;opacity:0;pointer-events:none;transition:.3s
+}
+.toast.show{opacity:1}
+.back-top{
+ position:fixed;bottom:25px;left:20px;z-index:1000;
+ width:43px;height:43px;border-radius:50%;
+ background:#292016;color:var(--gold);
+ border:1px solid var(--border)
+}
+
+@media(max-width:900px){
+ .nav-links{
+  display:none;position:absolute;top:78px;left:0;width:100%;
+  padding:25px;background:#100d0a;
+  border-bottom:1px solid var(--border);
+  flex-direction:column;align-items:flex-start
+ }
+ .nav-links.open{display:flex}
+ .menu-toggle{display:block}
+ .food-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{gap:30px}
+}
+@media(max-width:650px){
+ .container{width:92%}
+ .section{padding:70px 0}
+ .hero{min-height:650px;background-position:65% center}
+ .hero-content{padding:85px 0}
+ .hero h1{letter-spacing:-1px}
+ .features,.food-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+ .food-image{height:240px}
+ .about-image{height:320px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid img{height:165px}
+ .form-card{padding:20px}
+ .form-grid{grid-template-columns:1fr}
+ .form-group.full{grid-column:auto}
+ .brand{min-width:0}
+ .brand-name{font-size:13px}
+ .brand-mark{width:38px;height:38px}
+ .nav{gap:7px}
+ .language-btn{padding:8px}
+ .cart-btn{padding:8px}
+ .menu-toolbar{align-items:stretch}
+ .search{width:100%}
+ .footer-main{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="brand" href="#home">
+   <div class="brand-mark">★</div>
+   <div>
+    <div class="brand-name">STAR INDIAN CURRY</div>
+    <div class="brand-sub">INDIAN & NEPALI RESTAURANT</div>
+   </div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home" data-i18n="home">ホーム</a>
+   <a href="#menu" data-i18n="menu">メニュー</a>
+   <a href="#about" data-i18n="about">私たちについて</a>
+   <a href="#gallery" data-i18n="gallery">ギャラリー</a>
+   <a href="#reservation" data-i18n="reservation">予約</a>
+   <a href="#contact" data-i18n="contact">アクセス</a>
+  </nav>
+
+  <div class="nav-actions">
+   <button class="language-btn" id="languageBtn" type="button">EN</button>
+   <button class="cart-btn" id="openCart" type="button">🛒 <span id="cartCount">0</span></button>
+   <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="small-label">WELCOME TO STAR INDIAN CURRY</div>
+   <h1>THE TASTE OF<br><span>INDIA & NEPAL</span></h1>
+   <p class="hero-description" data-i18n="heroDesc">
+    インドとネパールの伝統的な味を、新潟で。豊かなスパイスと心を込めたおもてなしをお楽しみください。
+   </p>
+   <div class="hero-actions">
+    <a class="btn" href="#menu" data-i18n="exploreMenu">メニューを見る →</a>
+    <a class="btn btn-outline" href="#reservation" data-i18n="bookTable">テーブル予約</a>
+   </div>
+   <div class="hero-note">
+    <span>✦</span> AUTHENTIC FLAVOURS
+    &nbsp; <span>✦</span> FRESH FOOD
+    &nbsp; <span>✦</span> WARM HOSPITALITY
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+ <div class="container">
+  <div class="section-heading">
+   <div class="small-label">WHY STAR INDIAN CURRY</div>
+   <h2 data-i18n="whyUs">私たちのこだわり</h2>
+   <p data-i18n="whyDesc">本場の味と温かいおもてなしをお届けします。</p>
+  </div>
+  <div class="features">
+   <article class="feature">
+    <div class="feature-icon">🍛</div>
+    <h3 data-i18n="feature1">本場のスパイス</h3>
+    <p data-i18n="feature1Desc">インド・ネパールの豊かな風味をお楽しみください。</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">🥬</div>
+    <h3 data-i18n="feature2">新鮮な食材</h3>
+    <p data-i18n="feature2Desc">食材のおいしさを大切にした料理をご提供します。</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">❤️</div>
+    <h3 data-i18n="feature3">心からのおもてなし</h3>
+    <p data-i18n="feature3Desc">ご家族やご友人と楽しい時間をお過ごしください。</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- MENU -->
+<section class="section menu-section" id="menu">
+ <div class="container">
+  <div class="section-heading">
+   <div class="small-label">DISCOVER OUR FOOD</div>
+   <h2 data-i18n="ourMenu">OUR MENU</h2>
+   <p data-i18n="menuDesc">お気に入りのインド・ネパール料理を見つけてください。</p>
+  </div>
+
+  <div class="menu-toolbar">
+   <div class="filters" id="filters">
+    <button class="filter active" data-category="all">ALL</button>
+    <button class="filter" data-category="curry">CURRY</button>
+    <button class="filter" data-category="naan">NAAN</button>
+    <button class="filter" data-category="nepali">NEPALI</button>
+    <button class="filter" data-category="rice">RICE</button>
+    <button class="filter" data-category="tandoori">TANDOORI</button>
+   </div>
+   <input class="search" id="menuSearch" type="search"
+    placeholder="料理を検索 / Search food..." aria-label="Search menu">
+  </div>
+
+  <div class="food-grid" id="foodGrid"></div>
+  <p class="menu-disclaimer" data-i18n="menuDisclaimer">
+   ※ 表示メニューと価格はウェブサイト用の仮データです。実際のメニュー・価格は店舗にご確認ください。
+  </p>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div class="about-image">
+   <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1100&q=85"
+    alt="Indian cuisine and traditional dishes" loading="lazy">
+  </div>
+  <div class="about-text">
+   <div class="small-label">OUR STORY</div>
+   <h2>WELCOME TO<br><span class="gold">STAR INDIAN CURRY</span></h2>
+   <p data-i18n="aboutText1">
+    スター インドカレー ネパールレストラン東中通店へようこそ。
+   </p>
+   <p data-i18n="aboutText2">
+    インドとネパールの食文化を感じられる料理を通じて、皆様に楽しい食事の時間をお届けします。
+   </p>
+   <div class="about-highlight" data-i18n="aboutQuote">
+    Delicious food brings people together.
+   </div>
+   <a href="#contact" class="btn" style="margin-top:25px" data-i18n="visitUs">お店へのアクセス →</a>
+  </div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery-section" id="gallery">
+ <div class="container">
+  <div class="section-heading">
+   <div class="small-label">FOOD & MOMENTS</div>
+   <h2>OUR GALLERY</h2>
+   <p data-i18n="galleryDesc">インド・ネパール料理の世界をお楽しみください。</p>
+  </div>
+  <div class="gallery-grid">
+   <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80" alt="Indian curry" loading="lazy">
+   <img src="https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=800&q=80" alt="Naan bread" loading="lazy">
+   <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=800&q=80" alt="Indian thali" loading="lazy">
+   <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" alt="Chicken curry" loading="lazy">
+   <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80" alt="Biryani" loading="lazy">
+   <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" alt="Nepali food" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="section reservation-section" id="reservation">
+ <div class="container">
+  <div class="section-heading">
+   <div class="small-label">MAKE YOUR VISIT SPECIAL</div>
+   <h2 data-i18n="reservationTitle">テーブル予約</h2>
+   <p data-i18n="reservationDesc">ご予約のリクエストをお送りください。</p>
+  </div>
+
+  <form class="form-card" id="reservationForm">
+   <div class="form-grid">
+    <div class="form-group">
+     <label for="resName" data-i18n="nameLabel">お名前 *</label>
+     <input id="resName" name="name" required maxlength="100" autocomplete="name" placeholder="Your name">
+    </div>
+    <div class="form-group">
+     <label for="resPhone" data-i18n="phoneLabel">電話番号 *</label>
+     <input id="resPhone" name="phone" required type="tel" maxlength="30" autocomplete="tel" placeholder="090-1234-5678">
+    </div>
+    <div class="form-group">
+     <label for="resDate" data-i18n="dateLabel">予約日 *</label>
+     <input id="resDate" name="date" required type="date">
+    </div>
+    <div class="form-group">
+     <label for="resTime" data-i18n="timeLabel">予約時間 *</label>
+     <select id="resTime" name="time" required>
+      <option value="">時間を選択</option>
+      <option>11:00</option><option>11:30</option>
+      <option>12:00</option><option>12:30</option>
+      <option>13:00</option><option>13:30</option>
+      <option>14:00</option><option>17:00</option>
+      <option>17:30</option><option>18:00</option>
+      <option>18:30</option><option>19:00</option>
+      <option>19:30</option><option>20:00</option>
+      <option>20:30</option><option>21:00</option>
+     </select>
+    </div>
+    <div class="form-group">
+     <label for="resGuests" data-i18n="guestsLabel">人数 *</label>
+     <select id="resGuests" name="guests" required>
+      <option value="1">1</option><option value="2" selected>2</option>
+      <option value="3">3</option><option value="4">4</option>
+      <option value="5">5</option><option value="6">6</option>
+      <option value="7">7</option><option value="8">8</option>
+      <option value="9">9</option><option value="10">10</option>
+     </select>
+    </div>
+    <div class="form-group">
+     <label for="resEmail" data-i18n="emailLabel">メールアドレス（任意）</label>
+     <input id="resEmail" name="email" type="email" autocomplete="email" placeholder="example@email.com">
+    </div>
+    <div class="form-group full">
+     <label for="resMessage" data-i18n="messageLabel">ご要望・メッセージ</label>
+     <textarea id="resMessage" name="message" rows="4" maxlength="1000" placeholder="Message..."></textarea>
+    </div>
+   </div>
+   <p class="form-note" data-i18n="reservationNote">
+    送信後、お電話で店舗に予約内容をご確認ください。店舗からの確認をもって予約確定となります。
+   </p>
+   <button class="btn" type="submit" data-i18n="sendReservation">予約リクエストを作成する →</button>
+  </form>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+ <div class="container">
+  <div class="section-heading">
+   <div class="small-label">COME AND VISIT US</div>
+   <h2 data-i18n="contactTitle">お店の情報・アクセス</h2>
+   <p>STAR INDIAN CURRY & NEPALI RESTAURANT</p>
+  </div>
+
+  <div class="contact-grid">
+   <div class="contact-card">
+    <h2 class="gold">STAR INDIAN CURRY</h2>
+    <p class="muted" style="font-size:12px">HIGASHINAKADORI, NIIGATA</p>
+
+    <div class="contact-item">
+     <div class="contact-icon">📍</div>
+     <div>
+      <strong data-i18n="addressLabel">住所</strong>
+      <p>新潟県新潟市中央区東中通1番町86-13<br>糸きんビル1階</p>
+     </div>
+    </div>
+
+    <div class="contact-item">
+     <div class="contact-icon">📞</div>
+     <div>
+      <strong data-i18n="telephoneLabel">電話番号</strong>
+      <a href="tel:0252224547">025-222-4547</a>
+     </div>
+    </div>
+
+    <div class="contact-item">
+     <div class="contact-icon">🕒</div>
+     <div>
+      <strong data-i18n="hoursLabel">営業時間（掲載情報・要確認）</strong>
+      <p>Lunch: 11:00–15:00</p>
+      <p>Dinner: 17:00–22:00</p>
+      <p class="muted" style="font-size:12px">定休日・臨時休業は店舗へお問い合わせください。</p>
+     </div>
+    </div>
+
+    <div class="contact-buttons">
+     <a class="btn btn-small" href="tel:0252224547">📞 CALL NOW</a>
+     <a class="btn btn-outline btn-small"
+      href="https://www.google.com/maps/search/?api=1&query=スターインドカレーネパールレストラン東中通店"
+      target="_blank" rel="noopener">📍 GOOGLE MAPS</a>
+    </div>
+   </div>
+
+   <iframe class="map-frame" title="Restaurant location on Google Maps"
+    loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    src="https://maps.google.com/maps?q=スター%20インドカレー%20ネパールレストラン東中通店%20新潟&t=&z=16&ie=UTF8&iwloc=&output=embed">
+   </iframe>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-main">
+   <div>
+    <div class="brand-name gold">★ STAR INDIAN CURRY</div>
+    <div class="brand-sub">INDIAN & NEPALI RESTAURANT</div>
+    <p class="muted" style="font-size:13px;margin-top:12px">A TASTE OF INDIA & NEPAL</p>
+   </div>
+   <div class="footer-links">
+    <a href="#home">HOME</a>
+    <a href="#menu">MENU</a>
+    <a href="#about">ABOUT</a>
+    <a href="#reservation">RESERVATION</a>
+    <a href="#contact">CONTACT</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © <span id="year"></span> STAR INDIAN CURRY & NEPALI RESTAURANT.
+   All Rights Reserved.
+  </div>
+ </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay">
+ <aside class="cart-drawer" aria-label="Shopping cart">
+  <div class="drawer-header">
+   <h2 data-i18n="yourCart">YOUR CART</h2>
+   <button class="close-btn" id="closeCart" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-summary">
+   <div class="summary-row">
+    <span data-i18n="subtotal">Subtotal</span>
+    <strong>¥<span id="cartSubtotal">0</span></strong>
+   </div>
+   <div class="summary-row summary-total">
+    <span>TOTAL</span><span>¥<span id="cartTotal">0</span></span>
+   </div>
+   <div class="cart-actions">
+    <button class="btn" id="orderButton" data-i18n="createOrder">注文リクエストを作成する</button>
+    <button class="btn btn-outline" id="continueShopping" data-i18n="continueShopping">買い物を続ける</button>
+   </div>
+   <p class="form-note" data-i18n="orderNote">
+    このカートは注文内容の作成用です。電話で店舗に注文可能かご確認ください。
+   </p>
+  </div>
+ </aside>
+</div>
+
+<!-- REQUEST RESULT -->
+<div class="modal-backdrop" id="requestModal">
+ <div class="modal">
+  <h2 id="modalTitle">Request details</h2>
+  <p id="modalDescription"></p>
+  <textarea id="requestText" rows="12"
+   style="width:100%;background:#100d0a;color:white;border:1px solid #80623a;padding:13px;border-radius:6px"></textarea>
+  <div class="modal-actions">
+   <button class="btn" id="copyRequest">COPY DETAILS</button>
+   <a class="btn btn-outline" href="tel:0252224547">CALL RESTAURANT</a>
+   <button class="btn btn-outline" id="closeRequest">CLOSE</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+"use strict";
+
+/* ================================================
+   RESTAURANT CONFIGURATION
+   Change this information after confirming with
+   the restaurant owner.
+================================================ */
+
+const CONFIG = {
+  restaurantName: "STAR INDIAN CURRY & NEPALI RESTAURANT",
+  phone: "0252224547",
+  currency: "JPY",
+  currencySymbol: "¥",
+
+  // Set a real restaurant email address if available.
+  // Leave empty if no email has been confirmed.
+  email: "",
+
+  // These are example menu items and prices.
+  // Replace them with the restaurant's actual menu.
+};
+
+/* ================================================
+   MENU DATA
+================================================ */
+
+const MENU = [
+ {
+  id:"food01",category:"curry",
+  name:"Butter Chicken Curry",jp:"バターチキンカレー",
+  description:"Creamy tomato curry with tender chicken.",
+  descriptionJp:"チキンを使った濃厚でクリーミーなカレー。",
+  price:1100,
+  image:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food02",category:"curry",
+  name:"Chicken Curry",jp:"チキンカレー",
+  description:"Classic chicken curry with Indian spices.",
+  descriptionJp:"インドのスパイスを使ったチキンカレー。",
+  price:950,
+  image:"https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food03",category:"curry",
+  name:"Vegetable Curry",jp:"野菜カレー",
+  description:"Vegetables cooked with aromatic spices.",
+  descriptionJp:"野菜と香り豊かなスパイスのカレー。",
+  price:900,
+  image:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food04",category:"curry",
+  name:"Keema Curry",jp:"キーマカレー",
+  description:"Rich minced meat curry.",
+  descriptionJp:"ひき肉を使った風味豊かなカレー。",
+  price:1000,
+  image:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food05",category:"naan",
+  name:"Plain Naan",jp:"プレーンナン",
+  description:"Freshly baked traditional Indian naan.",
+  descriptionJp:"焼きたてのインド伝統ナン。",
+  price:300,
+  image:"https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food06",category:"naan",
+  name:"Cheese Naan",jp:"チーズナン",
+  description:"Soft naan filled with melted cheese.",
+  descriptionJp:"とろけるチーズ入りのナン。",
+  price:550,
+  image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food07",category:"naan",
+  name:"Garlic Naan",jp:"ガーリックナン",
+  description:"Fresh naan with fragrant garlic.",
+  descriptionJp:"香ばしいガーリックナン。",
+  price:400,
+  image:"https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food08",category:"nepali",
+  name:"Momo",jp:"ネパールモモ",
+  description:"Traditional Nepali dumplings.",
+  descriptionJp:"ネパールの伝統的な蒸し餃子。",
+  price:700,
+  image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food09",category:"nepali",
+  name:"Dal Bhat",jp:"ダルバート",
+  description:"Traditional Nepali rice and lentil meal.",
+  descriptionJp:"ネパールの伝統的なご飯と豆の料理。",
+  price:1300,
+  image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food10",category:"nepali",
+  name:"Chow Mein",jp:"ネパール風チャウミン",
+  description:"Stir-fried noodles with vegetables.",
+  descriptionJp:"野菜入りの炒め麺。",
+  price:850,
+  image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food11",category:"rice",
+  name:"Chicken Biryani",jp:"チキンビリヤニ",
+  description:"Aromatic basmati rice with chicken.",
+  descriptionJp:"チキン入りの香り豊かなビリヤニ。",
+  price:1200,
+  image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food12",category:"rice",
+  name:"Vegetable Biryani",jp:"野菜ビリヤニ",
+  description:"Fragrant rice with mixed vegetables.",
+  descriptionJp:"野菜たっぷりのビリヤニ。",
+  price:1000,
+  image:"https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food13",category:"tandoori",
+  name:"Tandoori Chicken",jp:"タンドリーチキン",
+  description:"Chicken marinated with Indian spices.",
+  descriptionJp:"インドのスパイスに漬け込んだチキン。",
+  price:850,
+  image:"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=85"
+ },
+ {
+  id:"food14",category:"tandoori",
+  name:"Chicken Tikka",jp:"チキンティッカ",
+  description:"Grilled pieces of spiced chicken.",
+  descriptionJp:"スパイスで味付けしたチキンのグリル。",
+  price:800,
+  image:"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=85"
+ }
+];
+
+/* ================================================
+   STATE & STORAGE
+================================================ */
+
+const CART_STORAGE = "star_indian_curry_cart_v1";
+
+let cart = loadCart();
+let currentCategory = "all";
+let currentLanguage = "ja";
+
+function loadCart(){
+ try{
+  const saved = JSON.parse(localStorage.getItem(CART_STORAGE) || "[]");
+  if(!Array.isArray(saved)) return [];
+  return saved.filter(item =>
+   MENU.some(food=>food.id===item.id) &&
+   Number.isInteger(item.qty) &&
+   item.qty>0 &&
+   item.qty<=99
+  );
+ }catch(error){
+  return [];
+ }
+}
+
+function saveCart(){
+ try{
+  localStorage.setItem(CART_STORAGE,JSON.stringify(cart));
+ }catch(error){
+  showToast("Cart could not be saved in this browser.");
+ }
+}
+
+function yen(number){
+ return CONFIG.currencySymbol + Number(number).toLocaleString("ja-JP");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#039;"
+ }[char]));
+}
+
+/* ================================================
+   MENU RENDERING
+================================================ */
+
+const foodGrid=document.getElementById("foodGrid");
+const menuSearch=document.getElementById("menuSearch");
+
+function renderMenu(){
+ const query=menuSearch.value.trim().toLowerCase();
+
+ const results=MENU.filter(food=>{
+  const categoryMatches=currentCategory==="all" ||
+   food.category===currentCategory;
+
+  const searchMatches=[
+   food.name,food.jp,food.description,food.descriptionJp
+  ].join(" ").toLowerCase().includes(query);
+
+  return categoryMatches && searchMatches;
+ });
+
+ if(results.length===0){
+  foodGrid.innerHTML=
+   '<div class="empty-state">No matching dishes found.<br>料理が見つかりません。</div>';
+  return;
+ }
+
+ foodGrid.innerHTML=results.map(food=>`
+  <article class="food-card">
+   <div class="food-image">
+    <img src="${food.image}" alt="${escapeHTML(food.jp)}"
+     loading="lazy" onerror="this.style.display='none'">
+    <span class="food-category">${food.category.toUpperCase()}</span>
+   </div>
+   <div class="food-info">
+    <div class="food-title-row">
+     <div>
+      <h3>${escapeHTML(food.name)}</h3>
+      <div class="food-jp">${escapeHTML(food.jp)}</div>
+     </div>
+    </div>
+    <p class="food-description">
+     ${currentLanguage==="ja"
+      ?escapeHTML(food.descriptionJp)
+      :escapeHTML(food.description)}
+    </p>
+    <div class="food-bottom">
+     <span class="food-price">${yen(food.price)}</span>
+     <button class="add-btn" data-add="${food.id}">
+      + ADD
+     </button>
+    </div>
+   </div>
+  </article>
+ `).join("");
+}
+
+document.getElementById("filters").addEventListener("click",event=>{
+ const button=event.target.closest("[data-category]");
+ if(!button)return;
+
+ currentCategory=button.dataset.category;
+
+ document.querySelectorAll(".filter").forEach(btn=>{
+  btn.classList.toggle("active",btn===button);
+ });
+
+ renderMenu();
+});
+
+menuSearch.addEventListener("input",renderMenu);
+
+foodGrid.addEventListener("click",event=>{
+ const button=event.target.closest("[data-add]");
+ if(!button)return;
+ addToCart(button.dataset.add);
+});
+
+/* ================================================
+   CART
+================================================ */
+
+function addToCart(id){
+ const food=MENU.find(item=>item.id===id);
+ if(!food)return;
+
+ let item=cart.find(item=>item.id===id);
+
+ if(item){
+  if(item.qty>=99){
+   showToast("Maximum quantity reached.");
+   return;
+  }
+  item.qty++;
+ }else{
+  cart.push({id:id,qty:1});
+ }
+
+ saveCart();
+ renderCart();
+ showToast(food.jp+" をカートに追加しました");
+}
+
+function changeQuantity(id,change){
+ const item=cart.find(item=>item.id===id);
+ if(!item)return;
+
+ item.qty+=change;
+ if(item.qty<=0){
+  cart=cart.filter(item=>item.id!==id);
+ }
+ if(item.qty>99)item.qty=99;
+
+ saveCart();
+ renderCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(item=>item.id!==id);
+ saveCart();
+ renderCart();
+}
+
+function cartTotal(){
+ return cart.reduce((total,item)=>{
+  const food=MENU.find(food=>food.id===item.id);
+  return total+(food?food.price*item.qty:0);
+ },0);
+}
+
+function renderCart(){
+ const count=cart.reduce((sum,item)=>sum+item.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartTotal").textContent=
+  cartTotal().toLocaleString("ja-JP");
+ document.getElementById("cartSubtotal").textContent=
+  cartTotal().toLocaleString("ja-JP");
+
+ const list=document.getElementById("cartList");
+
+ if(cart.length===0){
+  list.innerHTML=`
+   <div class="empty-cart">
+    <div style="font-size:40px">🛒</div>
+    <h3>Your cart is empty</h3>
+    <p>メニューから料理を追加してください。</p>
+   </div>`;
+  document.getElementById("orderButton").disabled=true;
+  return;
+ }
+
+ document.getElementById("orderButton").disabled=false;
+
+ list.innerHTML=cart.map(item=>{
+  const food=MENU.find(food=>food.id===item.id);
+  if(!food)return "";
+
+  return `
+   <div class="cart-item">
+    <div>
+     <h4>${escapeHTML(food.jp)}</h4>
+     <p>${yen(food.price*item.qty)}</p>
+     <div class="qty-control">
+      <button data-minus="${item.id}" aria-label="Decrease quantity">−</button>
+      <span>${item.qty}</span>
+      <button data-plus="${item.id}" aria-label="Increase quantity">+</button>
+     </div>
+    </div>
+    <button class="remove-btn" data-remove="${item.id}">REMOVE</button>
+   </div>`;
+ }).join("");
+}
+
+document.getElementById("cartList").addEventListener("click",event=>{
+ const minus=event.target.closest("[data-minus]");
+ const plus=event.target.closest("[data-plus]");
+ const remove=event.target.closest("[data-remove]");
+
+ if(minus)changeQuantity(minus.dataset.minus,-1);
+ if(plus)changeQuantity(plus.dataset.plus,1);
+ if(remove)removeItem(remove.dataset.remove);
+});
+
+const cartOverlay=document.getElementById("cartOverlay");
+
+function openCart(){
+ cartOverlay.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+function closeCart(){
+ cartOverlay.classList.remove("open");
+ document.body.style.overflow="";
+}
+
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+document.getElementById("continueShopping").addEventListener("click",closeCart);
+
+cartOverlay.addEventListener("click",event=>{
+ if(event.target===cartOverlay)closeCart();
+});
+
+/* ================================================
+   REQUEST MODAL AND COPY
+================================================ */
+
+const requestModal=document.getElementById("requestModal");
+const requestText=document.getElementById("requestText");
+
+function openRequest(title,description,text){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalDescription").textContent=description;
+ requestText.value=text;
+ requestModal.classList.add("open");
+ closeCart();
+}
+
+function closeRequest(){
+ requestModal.classList.remove("open");
+}
+
+document.getElementById("closeRequest").addEventListener("click",closeRequest);
+
+requestModal.addEventListener("click",event=>{
+ if(event.target===requestModal)closeRequest();
+});
+
+async function copyRequest(){
+ try{
+  await navigator.clipboard.writeText(requestText.value);
+  showToast("Details copied successfully!");
+ }catch(error){
+  requestText.select();
+  const success=document.execCommand("copy");
+  showToast(success?"Details copied!":"Please select and copy the text.");
+ }
+}
+
+document.getElementById("copyRequest").addEventListener("click",copyRequest);
+
+/* ================================================
+   ORDER REQUEST
+================================================ */
+
+function createOrder(){
+ if(cart.length===0)return;
+
+ const lines=cart.map(item=>{
+  const food=MENU.find(food=>food.id===item.id);
+  return `${food.jp} (${food.name}) x ${item.qty} = ${yen(food.price*item.qty)}`;
+ });
+
+ const text=[
+  CONFIG.restaurantName,
+  "ORDER REQUEST",
+  "----------------------------",
+  ...lines,
+  "----------------------------",
+  "TOTAL: "+yen(cartTotal()),
+  "",
+  "Please contact the restaurant to confirm availability.",
+  "Telephone: 025-222-4547"
+ ].join("\n");
+
+ openRequest(
+  "YOUR ORDER REQUEST",
+  "Copy these details and call the restaurant. Your order is not placed or confirmed yet.",
+  text
+ );
+}
+
+document.getElementById("orderButton").addEventListener("click",createOrder);
+
+/* ================================================
+   RESERVATION REQUEST
+================================================ */
+
+const reservationForm=document.getElementById("reservationForm");
+
+const dateInput=document.getElementById("resDate");
+const today=new Date();
+const localToday=[
+ today.getFullYear(),
+ String(today.getMonth()+1).padStart(2,"0"),
+ String(today.getDate()).padStart(2,"0")
+].join("-");
+
+dateInput.min=localToday;
+
+reservationForm.addEventListener("submit",event=>{
+ event.preventDefault();
+
+ if(!reservationForm.reportValidity())return;
+
+ const form=new FormData(reservationForm);
+
+ const details=[
+  CONFIG.restaurantName,
+  "RESERVATION REQUEST",
+  "----------------------------",
+  "Name: "+form.get("name"),
+  "Phone: "+form.get("phone"),
+  "Email: "+(form.get("email")||"Not provided"),
+  "Date: "+form.get("date"),
+  "Time: "+form.get("time"),
+  "Guests: "+form.get("guests"),
+  "Message: "+(form.get("message")||"None"),
+  "----------------------------",
+  "Please contact the restaurant to confirm this reservation.",
+  "Telephone: 025-222-4547"
+ ].join("\n");
+
+ openRequest(
+  "RESERVATION REQUEST",
+  "Your reservation request has been prepared. Copy the details and contact the restaurant. This is not a confirmed booking.",
+  details
+ );
+});
+
+/* ================================================
+   JAPANESE / ENGLISH
+================================================ */
+
+const translations={
+ ja:{
+  home:"ホーム",menu:"メニュー",about:"私たちについて",
+  gallery:"ギャラリー",reservation:"予約",contact:"アクセス",
+  heroDesc:"インドとネパールの伝統的な味を、新潟で。豊かなスパイスと心を込めたおもてなしをお楽しみください。",
+  exploreMenu:"メニューを見る →",bookTable:"テーブル予約",
+  whyUs:"私たちのこだわり",
+  whyDesc:"本場の味と温かいおもてなしをお届けします。",
+  feature1:"本場のスパイス",feature1Desc:"インド・ネパールの豊かな風味をお楽しみください。",
+  feature2:"新鮮な食材",feature2Desc:"食材のおいしさを大切にした料理をご提供します。",
+  feature3:"心からのおもてなし",feature3Desc:"ご家族やご友人と楽しい時間をお過ごしください。",
+  ourMenu:"おすすめメニュー",
+  menuDesc:"お気に入りのインド・ネパール料理を見つけてください。",
+  menuDisclaimer:"※ 表示メニューと価格はウェブサイト用の仮データです。実際のメニュー・価格は店舗にご確認ください。",
+  aboutText1:"スター インドカレー ネパールレストラン東中通店へようこそ。",
+  aboutText2:"インドとネパールの食文化を感じられる料理を通じて、皆様に楽しい食事の時間をお届けします。",
+  aboutQuote:"おいしい料理は人と人をつなぎます。",
+  visitUs:"お店へのアクセス →",
+  galleryDesc:"インド・ネパール料理の世界をお楽しみください。",
+  reservationTitle:"テーブル予約",
+  reservationDesc:"ご予約のリクエストをお送りください。",
+  nameLabel:"お名前 *",phoneLabel:"電話番号 *",
+  dateLabel:"予約日 *",timeLabel:"予約時間 *",
+  guestsLabel:"人数 *",emailLabel:"メールアドレス（任意）",
+  messageLabel:"ご要望・メッセージ",
+  reservationNote:"送信後、お電話で店舗に予約内容をご確認ください。店舗からの確認をもって予約確定となります。",
+  sendReservation:"予約リクエストを作成する →",
+  contactTitle:"お店の情報・アクセス",
+  addressLabel:"住所",telephoneLabel:"電話番号",
+  hoursLabel:"営業時間（掲載情報・要確認）",
+  yourCart:"ショッピングカート",subtotal:"小計",
+  createOrder:"注文リクエストを作成する",
+  continueShopping:"買い物を続ける",
+  orderNote:"このカートは注文内容の作成用です。電話で店舗に注文可能かご確認ください。"
+ },
+ en:{
+  home:"HOME",menu:"MENU",about:"ABOUT",gallery:"GALLERY",
+  reservation:"RESERVATION",contact:"CONTACT",
+  heroDesc:"Discover authentic Indian and Nepali flavours in Niigata. Enjoy aromatic spices and warm hospitality.",
+  exploreMenu:"EXPLORE MENU →",bookTable:"BOOK A TABLE",
+  whyUs:"WHY CHOOSE US",
+  whyDesc:"Authentic flavours and warm hospitality.",
+  feature1:"Authentic Spices",feature1Desc:"Discover the rich flavours of India and Nepal.",
+  feature2:"Fresh Ingredients",feature2Desc:"We celebrate delicious ingredients in every dish.",
+  feature3:"Warm Hospitality",feature3Desc:"Enjoy a wonderful meal with family and friends.",
+  ourMenu:"OUR MENU",
+  menuDesc:"Discover your favourite Indian and Nepali dishes.",
+  menuDisclaimer:"Menu items and prices shown are demonstration data. Please confirm the actual menu and prices with the restaurant.",
+  aboutText1:"Welcome to STAR INDIAN CURRY & NEPALI RESTAURANT Higashinakadori.",
+  aboutText2:"We welcome you to enjoy a wonderful dining experience inspired by Indian and Nepali food culture.",
+  aboutQuote:"Delicious food brings people together.",
+  visitUs:"VISIT OUR RESTAURANT →",
+  galleryDesc:"Explore the world of Indian and Nepali cuisine.",
+  reservationTitle:"BOOK YOUR TABLE",
+  reservationDesc:"Prepare your reservation request.",
+  nameLabel:"Your Name *",phoneLabel:"Phone Number *",
+  dateLabel:"Reservation Date *",timeLabel:"Reservation Time *",
+  guestsLabel:"Number of Guests *",emailLabel:"Email (optional)",
+  messageLabel:"Special Requests / Message",
+  reservationNote:"After preparing your request, contact the restaurant by phone. Your booking is confirmed only after the restaurant confirms it.",
+  sendReservation:"PREPARE RESERVATION REQUEST →",
+  contactTitle:"LOCATION & CONTACT",
+  addressLabel:"ADDRESS",telephoneLabel:"PHONE",
+  hoursLabel:"OPENING HOURS (LISTING; PLEASE CONFIRM)",
+  yourCart:"YOUR CART",subtotal:"Subtotal",
+  createOrder:"CREATE ORDER REQUEST",
+  continueShopping:"CONTINUE SHOPPING",
+  orderNote:"This cart prepares an order request. Call the restaurant to check availability."
+ }
+};
+
+function setLanguage(lang){
+ currentLanguage=lang;
+ document.documentElement.lang=lang;
+
+ document.querySelectorAll("[data-i18n]").forEach(element=>{
+  const key=element.dataset.i18n;
+  if(translations[lang][key]){
+   element.textContent=translations[lang][key];
+  }
+ });
+
+ document.getElementById("languageBtn").textContent=
+  lang==="ja"?"EN":"日本語";
+
+ renderMenu();
+}
+
+document.getElementById("languageBtn").addEventListener("click",()=>{
+ setLanguage(currentLanguage==="ja"?"en":"ja");
+});
+
+/* ================================================
+   MOBILE NAVIGATION
+================================================ */
+
+const navLinks=document.getElementById("navLinks");
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+ });
+});
+
+/* ================================================
+   TOAST
+================================================ */
+
+let toastTimer;
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+/* ================================================
+   KEYBOARD ACCESSIBILITY & INIT
+================================================ */
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeCart();
+  closeRequest();
+  navLinks.classList.remove("open");
+ }
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+renderMenu();
+renderCart();
+
+</script>
+</body>
+</html>
